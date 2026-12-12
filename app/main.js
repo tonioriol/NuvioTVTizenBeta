@@ -48,11 +48,11 @@ function loadScript(src) {
 function startNuvioApp() {
   loadScript("nuvio.env.js");
   // assets/libs/qrcode-generator.js is loaded on demand by the QR screens.
-  loadScript("app.bundle.js");
+  loadScript(window.NuvioBootGuard.resolveAppBundle());
 }
 
 if (window.NuvioBootGuard && typeof window.NuvioBootGuard.runCompatibilityGate === "function") {
-  window.NuvioBootGuard.runCompatibilityGate({"platform":"tizen","minVersion":4,"minChrome":56,"requiredLabel":"Samsung Tizen 4.0+ · Chromium 56+ (2018+)"}, startNuvioApp);
+  window.NuvioBootGuard.runCompatibilityGate({"platform":"tizen","minVersion":3,"minChrome":38,"requiredLabel":"Samsung Tizen 3.0+ · Chromium 38+ (2017+)"}, startNuvioApp);
 } else {
   startNuvioApp();
 }

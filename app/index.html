@@ -13,7 +13,7 @@
   <script src="boot-guard.js"></script>
   <!-- Deferred like main.js: keeps document order (core-js runs before main.js
        loads the app bundle) without parser-blocking first paint on single-core TVs. -->
-  <script defer src="core-js.bundle.js" onerror="window.NuvioBootGuard &amp;&amp; window.NuvioBootGuard.scriptFailed(this.src)"></script>
+  <script>window.NuvioBootGuard.writeCoreJsScript(true);</script>
   <script defer src="main.js" onerror="window.NuvioBootGuard &amp;&amp; window.NuvioBootGuard.scriptFailed(this.src)"></script>
 </body>
 </html>

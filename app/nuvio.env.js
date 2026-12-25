@@ -12,7 +12,6 @@
   "INTRODB_API_URL": "https://api.introdb.app/",
   "IMDB_RATINGS_API_BASE_URL": "https://seriesgraph.com/",
   "AVATAR_PUBLIC_BASE_URL": "https://api.nuvio.tv/storage/v1/object/public/avatars",
-  "UNIQUE_CONTRIBUTIONS_BASE_URL": "https://gitserver.tapframe.space/",
   "CONTRIBUTIONS_URL": "https://nuvio.tv/api/community/contributors",
   "SUPPORTERS_API_BASE_URL": "https://nuvio.tv/",
   "SUPPORT_URL": "https://nuvio.tv/support",

@@ -13,7 +13,7 @@
   "use strict";
 
   var SHELL = 3;
-  var PACKAGE_VERSION = "2.0.1";
+  var PACKAGE_VERSION = "2.0.3";
   var KEY = "nuvio.selfUpdate";
   var MAX_TRIALS = 2;
   var READY_TIMEOUT_MS = 60000;

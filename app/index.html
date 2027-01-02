@@ -2,7 +2,34 @@
 <html lang="en" class="no-flex-gap no-css-grid no-css-math no-backdrop-filter no-aspect-ratio">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <script>
+    (function configureTizenViewport() {
+      var root = document.documentElement;
+      var ultrawide = false;
+      try {
+        var width = Number(window.innerWidth || (root && root.clientWidth) || (window.screen && window.screen.width)) || 0;
+        var height = Number(window.innerHeight || (root && root.clientHeight) || (window.screen && window.screen.height)) || 0;
+        ultrawide = width > 0 && height > 0 && width / height > 1.9;
+      } catch (error) {
+        ultrawide = false;
+      }
+      if (ultrawide) {
+        try {
+          if (root && root.classList) {
+            root.classList.add("tizen-ultrawide");
+          }
+        } catch (error) {}
+        return;
+      }
+      try {
+        var viewport = document.querySelector("meta[name='viewport']");
+        if (viewport) {
+          viewport.setAttribute("content", "width=1920, height=1080, initial-scale=1.0, maximum-scale=1.0, user-scalable=no");
+        }
+      } catch (error) {}
+    }());
+  </script>
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>Nuvio</title>
   <script src="$WEBAPIS/webapis/webapis.js"></script>
